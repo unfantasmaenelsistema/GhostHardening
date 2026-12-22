@@ -45,3 +45,7 @@ powershell -ExecutionPolicy Bypass -File tests\motor.test.ps1
 - **Windows Server 2022 (22/12/2026, con `-Forzar`, perfil estricto):** 31/31 medidas aplicadas, comprobadas tras reiniciar y restauradas sin diferencias en la configuración, incluido SMBv1 activado de partida.
 - **Windows 11 Enterprise 26H2 en español (compilación 26300, 22/12/2026, perfil estricto):** 31/31 medidas aplicadas con la protección contra alteraciones de Defender activa, comprobadas tras reiniciar y restauradas sin diferencias atribuibles al script. Comprobados en funcionamiento: bloqueo de cuenta, longitud de contraseña, LSASS protegido, SMBv1 desactivado, acceso SMB local con firma y eventos 4625, 4688, 4104 y 4740.
 - **Sin comprobar en funcionamiento** (solo que el ajuste queda puesto): reglas ASR, protección de red, TLS, LLMNR, NetBIOS y mDNS, y la compatibilidad con equipos antiguos reales.
+
+## Aviso
+
+Proyecto independiente, sin relación con Microsoft. Windows y Microsoft Defender son marcas de Microsoft.

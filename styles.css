@@ -69,6 +69,7 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .visor-cab h2 { flex: 1 1 200px; font: 600 1rem var(--mono); margin: 0; overflow-wrap: anywhere; }
 #codigo { flex: 1; overflow: auto; margin: .75rem 0 0; }
 footer { display: flex; gap: 1.5rem; flex-wrap: wrap; padding-block: 1.5rem; }
+footer .independiente { flex-basis: 100%; max-width: none; margin: 0; font-size: .85rem; }
 @media (max-width: 640px) {
   header { gap: .25rem; flex-wrap: wrap; }
   .marca small { display: none; }
