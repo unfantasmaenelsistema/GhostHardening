@@ -77,6 +77,11 @@ function Set-MpPreference { param($MAPSReporting, $SubmitSamplesConsent, $PUAPro
 function Add-MpPreference { param($AttackSurfaceReductionRules_Ids, $AttackSurfaceReductionRules_Actions) $s = Leer; Poner $s.asr $AttackSurfaceReductionRules_Ids (@{ Disabled = 0; Enabled = 1; AuditMode = 2; NotConfigured = 5; Warn = 6 }[$AttackSurfaceReductionRules_Actions]); Guardar $s }
 function Remove-MpPreference { param($AttackSurfaceReductionRules_Ids) $s = Leer; $s.asr.PSObject.Properties.Remove($AttackSurfaceReductionRules_Ids); Guardar $s }
 function Test-CarpetaCopias { }
+# El sistema tambien se simula: el resultado no depende del Windows donde se lance la prueba
+function Get-CimInstance { param($ClassName)
+    if ($ClassName -eq 'Win32_ComputerSystem') { return [pscustomobject]@{ PartOfDomain = $false } }
+    $tipo = switch ($env:GH_SO) { 'server' { 3 } 'dc' { 2 } default { 1 } }
+    [pscustomobject]@{ Caption = "Windows simulado $env:GH_SO"; BuildNumber = '26100'; ProductType = $tipo } }
 function Initialize-CarpetaCopias { [void](New-Item -ItemType Directory -Path $CarpetaCopias -Force) }
 
 # ---------------------------------------------------------------- Principal
@@ -156,6 +161,11 @@ try {
     }
     if ($Parte -eq 'fallos') {
     $f = Preparar 'estricto' 'es'
+    Sembrar; $inicio = Foto; $env:GH_SO = 'server'
+    Comprobar 'en Server no aplica sin -Forzar' ((Ejecutar $f @('-Modo', 'Aplicar', '-SinPreguntar')) -eq 1 -and (Foto) -ceq $inicio)
+    $env:GH_SO = 'dc'
+    Comprobar 'en un controlador de dominio no aplica ni con -Forzar' ((Ejecutar $f @('-Modo', 'Aplicar', '-SinPreguntar', '-Forzar')) -eq 1 -and (Foto) -ceq $inicio)
+    $env:GH_SO = ''
     Sembrar; $inicio = Foto; $env:GH_FALLO = 'secedit'
     Comprobar 'si falla una orden, aplicar devuelve 3' ((Ejecutar $f @('-Modo', 'Aplicar', '-SinPreguntar')) -eq 3)
     $env:GH_FALLO = ''
@@ -166,7 +176,7 @@ try {
     Comprobar 'y se puede restaurar' ((Ejecutar $f @('-Modo', 'Restaurar', '-SinPreguntar')) -eq 0 -and (Foto) -ceq $inicio)
     }
 } finally {
-    $env:GH_FALLO = ''
+    $env:GH_FALLO = ''; $env:GH_SO = ''
     if (Test-Path $prueba) { Remove-Item $prueba -Recurse -Force }
     Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 }
