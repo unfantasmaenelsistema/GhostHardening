@@ -1,0 +1,24 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generador
+        run: node --check app.js && node --test "tests/*.test.js"
+      - name: Motor (registro desviado y órdenes simuladas)
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File tests\motor.test.ps1

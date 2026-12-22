@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostHardening · Un Fantasma en el Sistema</title>
+<meta name="description" content="Genera un script de PowerShell para bastionar Windows 11: elige las medidas, descárgalo y audita, aplica, verifica o deshaz los cambios.">
+<link rel="icon" href="icono.png">
+<script>
+  (function () { var t = null; try { t = localStorage.getItem('gh_theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="https://www.unfantasmaenelsistema.com" target="_blank" rel="noopener">
+    <img src="icono.png" alt="" width="40" height="40">
+    <span><b>GhostHardening</b><small>unfantasmaenelsistema.com</small></span>
+  </a>
+  <nav>
+    <button type="button" id="idioma" class="plano"></button>
+    <button type="button" id="tema" class="plano"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1 data-t="h1"></h1>
+    <p data-t="intro"></p>
+  </section>
+
+  <section aria-labelledby="t-destino">
+    <h2 id="t-destino" data-t="destino"></h2>
+    <p><b data-t="win11"></b> <span data-t="destinoNota"></span></p>
+  </section>
+
+  <section aria-labelledby="t-perfil">
+    <h2 id="t-perfil" data-t="perfilT"></h2>
+    <div id="perfiles" class="perfiles" role="group" aria-labelledby="t-perfil"></div>
+    <div class="seleccion">
+      <button type="button" id="exportar" class="plano" data-t="exportar"></button>
+      <button type="button" id="importar" class="plano" data-t="importar"></button>
+      <input type="file" id="fichero" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-medidas">
+    <div class="cab-medidas">
+      <h2 id="t-medidas" data-t="medidasT"></h2>
+      <input type="search" id="buscar" autocomplete="off">
+    </div>
+    <div id="medidas"></div>
+    <p id="sinResultados" hidden data-t="sinResultados"></p>
+  </section>
+
+  <section aria-labelledby="t-uso" id="uso">
+    <h2 id="t-uso" data-t="usoT"></h2>
+    <ol id="pasos"></ol>
+    <p class="nota" data-t="aviso"></p>
+  </section>
+</main>
+
+<aside id="barra">
+  <div class="barra-in">
+    <div id="resumen" aria-live="polite"></div>
+    <div class="acciones">
+      <button type="button" id="descargar" class="principal" data-t="descargar"></button>
+      <button type="button" id="ver" data-t="ver"></button>
+    </div>
+  </div>
+  <p id="mensaje" role="status"></p>
+</aside>
+
+<dialog id="visor" aria-labelledby="visorTitulo">
+  <div class="visor-cab">
+    <h2 id="visorTitulo"></h2>
+    <button type="button" id="copiar" data-t="copiar"></button>
+    <button type="button" id="cerrar" data-t="cerrar"></button>
+  </div>
+  <pre id="codigo" tabindex="0"></pre>
+</dialog>
+
+<footer>
+  <a href="https://www.unfantasmaenelsistema.com" target="_blank" rel="noopener">Un Fantasma en el Sistema</a>
+  <a href="https://unfantasmaenelsistema.github.io/Hardening-Checklist/" target="_blank" rel="noopener">Hardening Checklist</a>
+</footer>
+<script src="data.js"></script>
+<script src="motor.js"></script>
+<script src="generador.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
